@@ -1,0 +1,172 @@
+# Comprehensive Q&A Extraction Job
+# This job demonstrates advanced Phase 3 extraction capabilities
+
+name: comprehensive_qa
+enabled: true
+scope: record
+
+# Advanced selector using regex with multiple patterns
+selector: |
+  (?:
+    # Standard Q&A format
+    (?:Question|Q|Problem|题目|问题)[\s:：]*(.+?)(?:Answer|A|Solution|答案|解答|$)|
+    
+    # Interview format
+    (?:Interviewer|I)[\s:：]*(.+?)(?:Candidate|C|Answer|$)|
+    
+    # Numbered format
+    \d+[.)]\s*(.+?)(?:Answer|Solution|$)|
+    
+    # Challenge format
+    (?:Challenge|Task)[\s:：]*(.+?)(?:Solution|Approach|$)
+  )
+selector_type: regex
+
+# Use custom prompt for comprehensive extraction
+prompt: qa_comprehensive
+
+# Rich schema with many fields
+schema:
+  type: object
+  properties:
+    question:
+      type: string
+      description: The question or problem statement
+      minLength: 10
+    
+    answer:
+      type: string
+      description: The answer or solution
+      
+    question_type:
+      type: string
+      enum: ["coding", "algorithm", "math", "probability", "brainteaser", "system_design", "behavioral", "other"]
+      description: Type of question
+      
+    difficulty:
+      type: string
+      enum: ["easy", "medium", "hard", "expert"]
+      default: medium
+      
+    topics:
+      type: array
+      items:
+        type: string
+      description: List of topics covered
+      
+    skills_tested:
+      type: array
+      items:
+        type: string
+      description: Skills being evaluated
+      
+    time_estimate:
+      type: integer
+      description: Estimated time to solve in minutes
+      minimum: 1
+      maximum: 120
+      
+    hints:
+      type: array
+      items:
+        type: string
+      description: Any hints provided
+      
+    follow_up_questions:
+      type: array
+      items:
+        type: string
+      description: Related follow-up questions
+      
+    common_mistakes:
+      type: array
+      items:
+        type: string
+      description: Common mistakes to avoid
+      
+    solution_approach:
+      type: string
+      description: High-level approach to solving
+      
+    code_language:
+      type: string
+      description: Programming language if code is involved
+      
+    space_complexity:
+      type: string
+      description: Space complexity if applicable
+      
+    time_complexity:
+      type: string
+      description: Time complexity if applicable
+      
+    real_world_application:
+      type: string
+      description: Real-world use case or application
+      
+    interviewer_notes:
+      type: string
+      description: Any special notes for interviewers
+      
+    confidence:
+      type: number
+      description: Extraction confidence score
+      minimum: 0
+      maximum: 1
+      default: 1.0
+      
+    extraction_notes:
+      type: string
+      description: Notes about extraction quality or issues
+      
+  required:
+    - question
+    - question_type
+    
+  additionalProperties: false
+
+# Apply multiple tag groups
+tag_groups:
+  - company
+  - topic
+  - difficulty_level
+  - skill_area
+
+# Quality settings
+deduplicate: true
+min_confidence: 0.7
+
+# Post-processing
+post_processing:
+  # Normalize difficulty levels
+  normalize_difficulty: true
+  
+  # Extract code blocks separately
+  extract_code_blocks: true
+  
+  # Detect programming languages
+  detect_languages: true
+  
+  # Calculate complexity automatically
+  auto_complexity: true
+
+# Extraction settings
+extraction:
+  # Use structured output mode if available
+  use_structured_output: true
+  
+  # Maximum extraction attempts
+  max_attempts: 3
+  
+  # Fallback to simpler schema on failure
+  fallback_schema:
+    type: object
+    properties:
+      question:
+        type: string
+      answer:
+        type: string
+      type:
+        type: string
+    required:
+      - question

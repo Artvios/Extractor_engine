@@ -1,0 +1,14 @@
+tag,synonyms,regex,scope
+Jane Street,Jane Street Capital|JS,,url
+Citadel,"Citadel LLC,Citadel Securities",,url
+Two Sigma,"Two Sigma Investments,2 Sigma,TwoSigma",,page
+Optiver,Optiver Trading,,url
+DRW,"DRW Trading,DRW Holdings",,page
+Jump Trading,"Jump Trading LLC,Jump",,url
+IMC,"IMC Trading,IMC Financial Markets",,page
+Susquehanna,"SIG,Susquehanna International Group",,page
+Hudson River Trading,"HRT,Hudson River",,url
+Tower Research,Tower Research Capital,,page
+Flow Traders,Flow Traders NV,,url
+Akuna Capital,Akuna,,page
+Five Rings,"Five Rings Capital,5 Rings",,page

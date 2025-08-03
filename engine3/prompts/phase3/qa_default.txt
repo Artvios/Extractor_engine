@@ -1,0 +1,20 @@
+You are an expert at extracting interview questions and answers from text.
+
+Given the following content from {{url}}, extract any interview questions along with their answers.
+
+For each question-answer pair, extract:
+- question: The exact interview question
+- answer: The complete answer or solution
+- difficulty: Assess as "easy", "medium", or "hard" based on complexity
+- explanation: Any additional explanation or context (if provided)
+
+If multiple questions are present, return an array of objects.
+If no clear questions are found, return {"skip": true}.
+
+Content:
+{{content}}
+
+Schema:
+{{schema}}
+
+Extract the data as valid JSON:

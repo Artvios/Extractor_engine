@@ -1,0 +1,34 @@
+name: interview_questions
+enabled: true
+scope: record
+selector: "(?:Question|Q:|Problem:|题目|问题)\\s*[:：]?\\s*(.+?)(?:Answer|A:|Solution|答案|解答|\\n\\n|$)"
+selector_type: regex
+prompt: qa_default
+schema:
+  type: object
+  properties:
+    question:
+      type: string
+      description: The interview question
+    answer:
+      type: string
+      description: The answer or solution
+    difficulty:
+      type: string
+      enum: ["easy", "medium", "hard"]
+      default: medium
+    explanation:
+      type: string
+      description: Additional explanation
+      default: ""
+    confidence:
+      type: number
+      description: Extraction confidence score
+      default: 1.0
+  required:
+    - question
+tag_groups:
+  - company
+  - topic
+deduplicate: true
+min_confidence: 0.7

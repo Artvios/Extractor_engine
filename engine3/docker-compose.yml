@@ -1,0 +1,120 @@
+version: "3.9"
+
+services:
+  # Backend API
+  backend:
+    build: ./backend
+    container_name: engine3-backend
+    env_file: .env
+    ports:
+      - "8100:8000"
+    volumes:
+      - ./data:/app/data
+      - ./seeds:/app/seeds
+      - ./prompts:/app/prompts
+      - ./tag_groups:/app/tag_groups
+      - ./jobs:/app/jobs
+    depends_on:
+      - nats
+      - clickhouse
+      - prefect
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - engine3-network
+
+  # Frontend UI
+  frontend:
+    build: ./frontend
+    container_name: engine3-frontend
+    env_file: .env
+    ports:
+      - "3100:3000"
+    depends_on:
+      - backend
+    networks:
+      - engine3-network
+
+  # Workflow Orchestration
+  prefect:
+    image: prefecthq/prefect:2.17-python3.11
+    container_name: engine3-prefect
+    env_file: .env
+    command: ["prefect", "orion", "start", "--host", "0.0.0.0"]
+    ports:
+      - "4200:4200"
+    volumes:
+      - ./data/prefect:/root/.prefect
+    environment:
+      - PREFECT_ORION_DATABASE_CONNECTION_URL=sqlite:////root/.prefect/orion.db
+      - PREFECT_ORION_API_HOST=0.0.0.0
+    networks:
+      - engine3-network
+
+  # Log Streaming
+  nats:
+    image: nats:2-alpine
+    container_name: engine3-nats
+    command: "-js -m 8222"
+    ports:
+      - "4222:4222"
+      - "8222:8222"
+    volumes:
+      - ./data/nats:/data
+    networks:
+      - engine3-network
+
+  # Metrics Database
+  clickhouse:
+    image: clickhouse/clickhouse-server:23
+    container_name: engine3-clickhouse
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    ports:
+      - "8123:8123"
+      - "9000:9000"
+    volumes:
+      - ./data/clickhouse:/var/lib/clickhouse
+    environment:
+      - CLICKHOUSE_DB=metrics
+      - CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT=1
+    networks:
+      - engine3-network
+
+  # Meta-Search Gateway
+  searxng:
+    image: searxng/searxng:latest
+    container_name: engine3-searxng
+    volumes:
+      - ./conf/searxng:/etc/searxng
+    ports:
+      - "8080:8080"
+    environment:
+      - SEARXNG_SECRET=${SEARXNG_SECRET:-ultrasecretkey}
+      - SEARXNG_BASE_URL=http://localhost:8080
+    networks:
+      - engine3-network
+
+  # Monitoring Dashboard
+  grafana:
+    image: grafana/grafana:latest
+    container_name: engine3-grafana
+    ports:
+      - "3001:3000"
+    volumes:
+      - ./conf/grafana:/etc/grafana
+      - ./dashboards:/var/lib/grafana/dashboards
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_USERS_ALLOW_SIGN_UP=false
+    networks:
+      - engine3-network
+
+networks:
+  engine3-network:
+    driver: bridge

@@ -1,0 +1,13 @@
+tag,synonyms,regex,scope
+Probability,"probability theory,probabilistic","\b(prob|probability|probabilistic)\b",record
+Statistics,"statistical,stats","\b(stat|statistics|statistical)\b",record
+Algorithms,"algorithm,algorithmic","\b(algorithm|algorithmic|algo)\b",record
+Data Structures,"data structure,DS","\b(data structure|tree|graph|heap|stack)\b",record
+Machine Learning,"ML,deep learning,neural network","\b(machine learning|ML|neural|deep learning)\b",record
+Mathematics,"math,mathematical","\b(math|mathematical|calculus|linear algebra)\b",record
+Coding,"programming,code","\b(code|coding|program|implementation)\b",record
+Brain Teaser,"brainteaser,puzzle","\b(brain ?teaser|puzzle|riddle)\b",record
+System Design,"systems design,architecture","\b(system design|architecture|scalability)\b",record
+Finance,"financial,trading","\b(finance|financial|trading|market)\b",record
+Expected Value,"EV,expectation","\b(expected value|EV|expectation)\b",record
+Game Theory,"games,strategy","\b(game theory|nash|strategy)\b",record

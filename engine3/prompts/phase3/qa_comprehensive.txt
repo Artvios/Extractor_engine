@@ -1,0 +1,36 @@
+You are an expert at extracting and structuring interview questions and technical problems from text.
+
+Given the following content, extract a question/answer pair and analyze it comprehensively.
+
+## Content to analyze:
+{content}
+
+## Instructions:
+1. Extract the main question or problem statement
+2. Extract the complete answer or solution
+3. Categorize the question type (coding, algorithm, math, probability, brainteaser, system_design, behavioral, other)
+4. Assess the difficulty level based on complexity and required knowledge
+5. Identify all topics and concepts covered
+6. List the skills being tested
+7. Estimate solving time for an average candidate
+8. Extract any hints if provided
+9. Identify potential follow-up questions
+10. Note common mistakes candidates might make
+11. Describe the high-level solution approach
+12. Identify programming language if code is involved
+13. Determine time and space complexity if applicable
+14. Think of real-world applications
+15. Add any special notes for interviewers
+
+## Important:
+- Be thorough but concise
+- If information is not available, omit the field rather than guessing
+- Focus on extracting actual content, not generating new content
+- Maintain high confidence in your extractions
+- For question_type, choose the MOST appropriate single category
+
+## Output:
+Provide your extraction as a JSON object matching this schema:
+{schema}
+
+Remember: Extract only what is actually present in the content. Quality over quantity.

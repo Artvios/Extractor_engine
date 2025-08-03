@@ -1,0 +1,4 @@
+tag,synonyms,regex,scope
+Jane Street,JS,"(Jane\s*Street|JS)",url
+Citadel,"Citadel Securities","Citadel",url
+Two Sigma,2S,"(Two\s*Sigma|2S)",url
